@@ -10,8 +10,8 @@
 
 | 版本 | 文件 | 运行环境 |
 | --- | --- | --- |
-| 轻量版 · 约 328 KiB | `PetitPlanetFPS-Lite.exe` | 需安装 [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0)。缺少时，启动会显示安装提示。 |
-| 独立版 · 约 49.4 MiB | `PetitPlanetFPS.exe` | 已包含 .NET 桌面运行时，下载后可直接运行。 |
+| 轻量版 · 约 537 KiB | `PetitPlanetFPS-Lite.exe` | 需安装 [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0)。缺少时，启动会显示安装提示。 |
+| 独立版 · 约 49.6 MiB | `PetitPlanetFPS.exe` | 已包含 .NET 桌面运行时，下载后可直接运行。 |
 
 ## 使用
 
@@ -35,4 +35,4 @@ dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=
 dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true -p:PublishSelfContained=true -p:EnableCompressionInSingleFile=true -o dist/standalone
 ```
 
-本项目为第三方工具。游戏名称和字标归各自权利人所有。
+本项目为第三方工具。图标以[《星布谷地》官方头像](https://space.bilibili.com/3546622923377024/)为底图加上 FPS 角标。游戏名称、字标和头像归各自权利人所有。
