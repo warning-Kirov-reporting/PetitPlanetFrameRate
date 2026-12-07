@@ -9,6 +9,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AssemblyTitle>星布谷地帧率</AssemblyTitle>
     <AssemblyName>PetitPlanetFPS</AssemblyName>
+    <Version>1.0.1</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>PetitPlanetAvatar.ico</ApplicationIcon>
     <ApplicationVisualStyles>false</ApplicationVisualStyles>

@@ -190,12 +190,8 @@ internal sealed class FrameRateWindow : Form
 
     private async Task PollGame()
     {
-        if (busy || !enable.Checked) return;
-        if (!pending && session.Observe() is { } change)
-        {
-            pending = session.Applied is null;
-            status.Text = change;
-        }
+        if (busy || closing || !enable.Checked || (!pending && session.Applied is null)) return;
+        pending = true;
         await UpdateLimit();
     }
 
@@ -220,7 +216,7 @@ internal sealed class FrameRateWindow : Form
         try
         {
             var result = await Task.Run(() => enabled ? session.Apply(target, gamePath) :
-                (Message: session.Applied is null ? "解帧已关闭。" : session.Restore(), Waiting: false));
+                (Message: session.Restore(), Waiting: false));
             if (!pending && !closing)
             {
                 status.Text = result.Message;

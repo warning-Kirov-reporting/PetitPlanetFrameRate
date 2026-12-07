@@ -30,12 +30,17 @@ internal sealed class FrameLimitSession : IDisposable
             if (handle is not null && HasExited()) DropHandle();
             if (handle is null && Attach(selectedGamePath) is { } waiting) return (waiting, true);
             int before = ReadInt(address);
-            if (Applied is int previous && before != previous && before != original)
-                return ("游戏已更改目标帧率。", false);
+            bool needsWrite = before != target;
+            if (needsWrite)
+            {
+                if (before != Applied && !IsKnownGameLimit(before))
+                    return ("游戏限帧值异常，暂未重新应用。", true);
 
-            if (before != target) WriteInt(target);
+                WriteInt(target);
+            }
             Applied = target;
-            if (ReadInt(address) != target) return ("游戏未保留该设置。", false);
+            if (needsWrite && ReadInt(address) != target)
+                return ("游戏正在更改帧率，等待重新应用。", true);
             return ($"已应用 · {(target == Unlimited ? "无上限" : $"{target} 帧")}", false);
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or Win32Exception or BadImageFormatException or InvalidOperationException)
@@ -47,21 +52,13 @@ internal sealed class FrameLimitSession : IDisposable
         }
     }
 
-    internal string? Observe()
-    {
-        if (handle is null || Applied is not int value) return null;
-        if (HasExited())
-        {
-            DropHandle();
-            return "游戏已退出。";
-        }
-        try { return ReadInt(address) == value ? null : "游戏已更改目标帧率，可调整档位重新应用。"; }
-        catch (Win32Exception) { return "暂时无法核对游戏中的目标帧率。"; }
-    }
-
     internal string Restore()
     {
-        if (handle is null || Applied is not int previous) return "已恢复游戏默认设置。";
+        if (handle is null || Applied is not int previous)
+        {
+            DropHandle();
+            return "解帧已关闭。";
+        }
         try
         {
             if (HasExited()) return "游戏已退出。";
@@ -77,6 +74,9 @@ internal sealed class FrameLimitSession : IDisposable
         catch (Win32Exception) { return "恢复未确认，请重启游戏恢复其默认设置。"; }
         finally { DropHandle(); }
     }
+
+    private static bool IsKnownGameLimit(int value) =>
+        value is Unlimited or 0 or 30 or 45 or 60 or 75 or 90 or 120 or 144 or 165 or 180 or 240 or 360 or 1000;
 
     internal static bool IsGameExecutable(string path) =>
         Path.GetFileName(path).Equals("PetitPlanet.exe", StringComparison.OrdinalIgnoreCase) &&
@@ -132,7 +132,7 @@ internal sealed class FrameLimitSession : IDisposable
             if (location < 0) throw new IOException("当前游戏版本的限帧位置无法唯一确认。");
             address = module + location;
             original = ReadInt(address);
-            if (original is not (-1 or 0 or 30 or 45 or 60 or 75 or 90 or 120 or 144 or 165 or 180 or 240 or 360 or 1000))
+            if (!IsKnownGameLimit(original))
                 throw new IOException("限帧初始值异常，已停止写入。");
             return null;
         }
