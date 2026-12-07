@@ -1,4 +1,4 @@
-# 星布谷地帧率解锁
+# <img src="docs/fps-icon.png" width="36" height="36" alt=""> 星布谷地帧率解锁
 
 一个面向《星布谷地》Windows 版的帧率工具。拖动圆环设定目标帧率，或一键切换到 75、90、120 帧和无上限。
 
@@ -10,8 +10,8 @@
 
 | 版本 | 文件 | 运行环境 |
 | --- | --- | --- |
-| 轻量版 · 约 536 KB | `PetitPlanetFPS-Lite.exe` | 需安装 [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0)。缺少时，启动会显示安装提示。 |
-| 独立版 · 约 50 MB | `PetitPlanetFPS.exe` | 已包含 .NET 桌面运行时，下载后可直接运行。 |
+| 轻量版 · 约 328 KiB | `PetitPlanetFPS-Lite.exe` | 需安装 [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0)。缺少时，启动会显示安装提示。 |
+| 独立版 · 约 49.4 MiB | `PetitPlanetFPS.exe` | 已包含 .NET 桌面运行时，下载后可直接运行。 |
 
 ## 使用
 
@@ -20,6 +20,8 @@
 3. 拖动圆环可在 60 到 360 帧间逐帧调节，也可选无上限。设好后打开「启用解帧」。关闭开关或正常退出工具时，会尝试恢复游戏原来的帧率设置。
 
 保持「启用解帧」开启即可。游戏启动或场景加载重置了帧率上限时，工具会自动重新应用所选档位。圆环显示的是目标值，实际渲染帧率取决于垂直同步、硬件和游戏场景。游戏更新后可能需要适配。
+
+最小化后，工具会收起到任务栏右下角的系统托盘，解帧继续运行。双击托盘图标，或右键选择「打开窗口」即可恢复。点击窗口右上角的关闭按钮，或在托盘菜单选择「退出」，会退出工具并尝试恢复原设置。
 
 ## 从源码构建
 
@@ -33,4 +35,4 @@ dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=
 dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true -p:PublishSelfContained=true -p:EnableCompressionInSingleFile=true -o dist/standalone
 ```
 
-本项目为第三方工具。游戏名称、字标和图标归各自权利人所有。
+本项目为第三方工具。游戏名称和字标归各自权利人所有。

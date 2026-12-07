@@ -23,6 +23,7 @@ internal sealed class FrameRateWindow : Form
     private readonly Button resetGame = new() { Text = "自动检测", Dock = DockStyle.Fill };
     private readonly Label gameSelection = new() { AutoEllipsis = true, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Muted };
     private readonly ToolTip gamePathHint = new();
+    private readonly IContainer trayComponents = new Container();
     private string? selectedGamePath;
     private int selected = 90;
     private bool busy;
@@ -64,6 +65,41 @@ internal sealed class FrameRateWindow : Form
         grid.Controls.Add(status, 0, 4);
         RefreshGameSelection();
         RefreshControls();
+        ConfigureTray();
+    }
+
+    private void ConfigureTray()
+    {
+        var menu = new ContextMenuStrip(trayComponents);
+        var tray = new NotifyIcon(trayComponents) { Icon = Icon ?? SystemIcons.Application, Text = Text, ContextMenuStrip = menu };
+
+        void ShowWindow()
+        {
+            if (closing) return;
+            Show();
+            WindowState = FormWindowState.Normal;
+            Activate();
+            tray.Visible = false;
+        }
+
+        menu.Items.Add("打开窗口", null, (_, _) => ShowWindow());
+        menu.Items.Add("退出", null, (_, _) => Close());
+        tray.MouseDoubleClick += (_, e) =>
+        {
+            if (e.Button == MouseButtons.Left) ShowWindow();
+        };
+        Resize += (_, _) =>
+        {
+            if (WindowState != FormWindowState.Minimized || tray.Visible || !Visible || closing) return;
+            tray.Visible = true;
+            Hide();
+        };
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) trayComponents.Dispose();
+        base.Dispose(disposing);
     }
 
     protected override async void OnShown(EventArgs e)

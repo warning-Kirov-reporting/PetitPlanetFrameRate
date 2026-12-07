@@ -35,7 +35,7 @@ internal static class Program
             if (first)
                 Application.Run(new FrameRateWindow());
             else
-                MessageBox.Show("帧率工具已打开，请切换到现有窗口。", "星布谷地帧率", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("帧率工具已打开。若窗口已收起，请双击任务栏右下角的托盘图标。", "星布谷地帧率", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 
