@@ -35,4 +35,8 @@ dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=
 dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true -p:PublishSelfContained=true -p:EnableCompressionInSingleFile=true -o dist/standalone
 ```
 
-本项目为第三方工具。图标以[《星布谷地》官方头像](https://space.bilibili.com/3546622923377024/)为底图加上 FPS 角标。游戏名称、字标和头像归各自权利人所有。
+## 许可证
+
+本项目以 [MIT License](LICENSE) 开源。
+
+本项目为第三方工具，与米哈游 / HoYoverse 无关。图标以[《星布谷地》官方头像](https://space.bilibili.com/3546622923377024/)为底图加上 FPS 角标。游戏名称、字标和头像归各自权利人所有，不在本许可证授权范围内。
